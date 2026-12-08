@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I din takt – postcovid.app</title>
+<meta name="description" content="Kunskap, stöd och smarta verktyg för din vardag med postcovid. På dina villkor.">
+<link rel="canonical" href="https://postcovid.app/i-din-takt/">
+<meta name="theme-color" content="#F8F5EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111C2E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="postcovid.app">
+<meta property="og:title" content="I din takt – stöd i vardagen med postcovid">
+<meta property="og:description" content="Följ orken, planera dagen efter den och förklara dina behov för andra. Gratis.">
+<meta property="og:url" content="https://postcovid.app/i-din-takt/">
+<meta property="og:image" content="https://postcovid.app/og-sv.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<style>@font-face{font-family:Lexend;font-style:normal;font-weight:300;font-display:swap;src:url(/fonts/lexend-300.woff2) format('woff2')}@font-face{font-family:Lexend;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/lexend-400.woff2) format('woff2')}@font-face{font-family:Lexend;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/lexend-500.woff2) format('woff2')}@font-face{font-family:Lexend;font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/lexend-600.woff2) format('woff2')}</style>
+<style>
+/* VOICE tender and calm, an everyday tool for people with little energy
+   IDEA a quiet morning sky: wide air, soft hills, a sun that never hurries
+   PICTURE Milo, a small sky-blue cloud, resting on a hill in a layered sky scene; below it the working app
+   COLOUR cream ground, sky blue fields, ocean navy ink, sunshine accent; night sky in dark
+   TYPE Lexend throughout, a face drawn to ease reading
+   LAYOUT laptop: title in the quiet sky, Milo on the hill; app beside its explanation. phone: title, scene, app */
+:root{color-scheme:light dark;--bg:light-dark(#F8F5EE,#111C2E);--ink:light-dark(#283C56,#EAF1FA);--soft:light-dark(#566A84,#AFC2DA);--card:light-dark(#FFFFFF,#17253C);--cloud:light-dark(#EAF1FA,#1B2C47);--sky:light-dark(#9BBBE0,#7FA3CF);--skyd:light-dark(#3F6A9E,#A9C7EA);--sun:light-dark(#EDD5A2,#E3CC94);--suns:light-dark(#F7EBCF,#3A3524);--line:light-dark(#D7E3F1,#2B3E5C);--s1:light-dark(#B7D0EC,#15233B);--s2:light-dark(#E8F0F9,#2A3F63);--h1:light-dark(#CADCF0,#22375A);--h2:light-dark(#A8C5E6,#2D4672);--cl:light-dark(#FFFFFF,#3B5582);--halo:light-dark(#FFF9EA,#33476B);--fs:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 var(--fs)/1.6 Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+html.low{--fs:18.5px}
+h1,h2,h3,h4{font-weight:500;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--skyd);outline-offset:3px;border-radius:12px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font-weight:500;text-decoration:none;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.short{display:none}html.low .short{display:inline}html.low .long,html.low .more,html.low .deco{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<radialGradient id="mg" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#BBD3EE"/><stop offset="1" stop-color="#8DB0DA"/></radialGradient>
+<linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset="1" style="stop-color:var(--s2)"/></linearGradient>
+<symbol id="milo" viewBox="0 0 200 200">
+<ellipse cx="100" cy="186" rx="60" ry="8" fill="#283C56" opacity=".12"/>
+<path d="M100 22c47 0 82 33 82 79 0 45-35 78-82 78S18 148 18 104C18 56 53 22 100 22z" fill="url(#mg)"/>
+<path d="M52 66c12-20 34-30 56-28-24 6-40 18-48 38z" fill="#fff" opacity=".35"/>
+<path d="M60 96q11 11 22 0M118 96q11 11 22 0" stroke="#283C56" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<ellipse cx="56" cy="117" rx="12" ry="6.5" fill="#E9AFB0" opacity=".9"/><ellipse cx="144" cy="117" rx="12" ry="6.5" fill="#E9AFB0" opacity=".9"/>
+<path d="M88 126q12 10 24 0" stroke="#283C56" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+</symbol>
+<symbol id="cl" viewBox="0 0 240 90"><path d="M30 80c-17 0-28-10-28-23s12-23 27-22c4-17 20-29 39-27 9-10 22-16 37-16 22 0 40 13 45 31 5-2 10-3 16-3 22 0 40 15 42 34 14 1 24 10 24 22 0 3 0 4-1 4z" style="fill:var(--cl)"/></symbol>
+</defs>
+</svg>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:20px;letter-spacing:-.02em}
+.logo svg{width:36px;height:36px}
+.navl{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.navl a{text-decoration:none;color:var(--soft);font-weight:400}
+.navl a:hover{color:var(--ink)}
+.lowbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;font-size:15px}
+.sw{width:34px;height:20px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px rgb(0 0 0/.2);transition:transform .2s}
+[aria-pressed=true] .sw{background:var(--ink)}[aria-pressed=true] .sw::after{transform:translateX(14px)}
+@media(max-width:760px){.navl{display:none}.lowbtn{margin-left:auto}}
+</style>
+<nav class="nav" aria-label="Huvudmeny">
+<a class="logo" href="#top"><svg aria-hidden="true"><use href="#milo"/></svg>i din takt</a>
+<div class="navl"><a href="#verktyg">Verktygen</a><a href="#orksnalt">Orksnålt läge</a><a href="#principer">Principer</a></div>
+<button class="lowbtn" id="lowbtn" data-act="low" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Orksnålt läge</button>
+</nav>
+
+<style>
+.hero{position:relative;min-height:min(86svh,760px);overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.hcopy{position:relative;z-index:2;max-width:31rem;padding:clamp(56px,9vh,110px) 0 0 max(5vw,16px)}
+.hero h1{font-size:clamp(40px,5.2vw,64px);line-height:1.04;font-weight:500}
+.hero p.lead{margin-top:20px;font-size:clamp(17px,1.6vw,20px);max-width:27rem}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.fine{font-size:14px;color:var(--soft)}
+.hcopy .fine{margin-top:18px}
+.breathe{transform-box:fill-box;transform-origin:50% 100%;animation:br 7s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.025,.985)}}
+html.low .breathe{animation:none}
+@media(max-width:899px){.hero{min-height:0;display:flex;flex-direction:column}.hcopy{padding:40px max(5vw,16px) 8px}.scene{position:relative;height:clamp(250px,52vw,400px)}}
+</style>
+<header class="hero" id="top">
+<div class="hcopy">
+<h1>Livet behöver inte gå fort.</h1>
+<p class="lead">Kunskap, stöd och smarta verktyg för din vardag med postcovid. På dina villkor.</p>
+<div class="ctas"><a class="btn" href="#appen">Börja i din takt</a><a class="btn ghost" href="#verktyg">Upptäck verktygen</a></div>
+<p class="fine">Gratis. Inget konto. Det här är en demoversion.</p>
+</div>
+<svg class="scene" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Milo, ett litet blått moln, vilar på en kulle under en varm sol">
+<rect width="1440" height="760" fill="url(#skyg)"/>
+<circle cx="1150" cy="190" r="150" style="fill:var(--halo)" opacity=".55"/>
+<circle cx="1150" cy="190" r="92" style="fill:var(--sun)"/>
+<g class="deco">
+<use href="#cl" x="640" y="120" width="250" height="94" opacity=".9"/>
+<use href="#cl" x="1240" y="300" width="190" height="72" opacity=".8"/>
+<use href="#cl" x="80" y="430" width="210" height="80" opacity=".7"/>
+<use href="#cl" x="900" y="330" width="140" height="54" opacity=".75"/>
+<path d="M0 560C240 470 460 520 700 500S1180 430 1440 520V760H0Z" style="fill:var(--h1)"/>
+</g>
+<path d="M0 640C300 570 520 610 820 590S1260 570 1440 620V760H0Z" style="fill:var(--h2)"/>
+<path d="M520 760C660 650 860 606 1040 612S1360 668 1440 700V760Z" style="fill:var(--bg)"/>
+<path d="M0 712C160 676 330 684 480 740L490 760H0Z" style="fill:var(--bg)"/>
+<use class="breathe" href="#milo" x="880" y="396" width="230" height="230"/>
+</svg>
+</header>
+
+<style>
+.appsec{background:var(--cloud)}
+.appgrid{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.side{position:sticky;top:100px;padding-top:8px}
+.side h2{font-size:clamp(32px,3.6vw,46px)}
+.side .st{margin-top:28px;font-size:22px;font-weight:500}
+.side p{margin-top:10px;max-width:34rem}
+.side .tip{margin-top:28px;padding:16px 18px;border-radius:18px;background:var(--suns);max-width:34rem}
+@media(max-width:899px){.appgrid{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.side .st,.side .tip{display:none}}
+.app{background:var(--card);border:1px solid var(--line);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;min-height:660px;box-shadow:0 24px 60px -30px rgb(40 60 86/.35)}
+.ahead{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.ahead svg{width:40px;height:40px;flex:none}
+.ahead .hi{font-weight:500;line-height:1.25}.ahead .hi span{display:block;font-weight:300;font-size:14px;color:var(--soft)}
+.ahead .lowbtn{margin-left:auto;font-size:14px;padding:0 12px 0 8px}
+.ahead .lowbtn .lbl{white-space:nowrap}
+.saybar{display:none;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--suns)}
+html.low .saybar{display:block}
+.abody{flex:1;padding:22px 18px 28px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 12px;min-height:64px;border:0;background:none;cursor:pointer;font-size:13px;color:var(--soft)}
+.tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current=true]{color:var(--ink);font-weight:500}
+.tab[aria-current=true] svg{stroke-width:2.2}
+.vt{font-size:28px}.vsub{margin-top:6px;color:var(--soft)}
+.q{margin-top:24px}.q h3{font-size:17px;margin-bottom:10px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.opt{min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;padding:6px 4px;font-size:14px;line-height:1.2}
+.opt[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#1E3048;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;width:100%}
+.seg button{min-height:46px;border:0;background:none;cursor:pointer;font-size:15px}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--sky);color:#1E3048;font-weight:500}
+.lrow{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:10px;margin-top:8px}
+.step{display:flex;align-items:center;gap:14px}
+.step button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:22px;line-height:1}
+.step b{font-size:22px;font-weight:500;min-width:1.5em;text-align:center}
+.primary{width:100%;margin-top:26px}
+.fig{position:relative;height:210px;margin-top:6px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.note{margin-top:8px;min-height:3.2em;font-size:15px}
+.big .opt{min-height:68px;font-size:17px}
+.big .scale{grid-template-columns:minmax(0,1fr)}
+.big .chip{min-height:56px;font-size:17px}
+.prog{height:6px;border-radius:9px;background:var(--line);margin:4px 0 18px;overflow:hidden}.prog i{display:block;height:100%;background:var(--skyd);border-radius:9px}
+.row2{display:flex;gap:10px;margin-top:24px}.row2 .btn{flex:1;padding:0 14px}
+.done{text-align:center;padding:30px 6px}.done svg{width:120px;height:120px}.done h3{font-size:24px;margin-top:10px}
+</style>
+<section class="band appsec" id="appen" aria-labelledby="apph">
+<div class="wrap appgrid">
+<div class="app" id="app">
+<div class="ahead"><svg aria-hidden="true"><use href="#milo"/></svg><div class="hi" id="greet">Hej<span>Ta det i din takt.</span></div><button class="lowbtn" data-act="low" aria-pressed="false"><span class="sw" aria-hidden="true"></span><span class="lbl">Orksnålt</span></button></div>
+<div class="saybar"><button class="chip" data-act="sayview">Läs upp den här sidan</button></div>
+<div class="abody" id="abody" aria-live="polite"></div>
+<nav class="tabs" aria-label="Appens delar">
+<button class="tab" data-act="tab" data-v="idag"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="4.5"/><path d="M12 4v2M4.5 13h-2M21.5 13h-2M6.6 7.6 5.2 6.2M17.4 7.6l1.4-1.4M3 20h18"/></svg>Min ork</button>
+<button class="tab" data-act="tab" data-v="vardag"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>Min vardag</button>
+<button class="tab" data-act="tab" data-v="mig"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.7-1.7 1.8-2.5 3.2-2.5s2.5.8 3.2 2.5M14.5 10h3.5M14.5 13.5h3.5"/></svg>Förstå mig</button>
+<button class="tab" data-act="tab" data-v="las"><svg viewBox="0 0 24 24"><path d="M3 6c3-1.3 6-1.3 9 .5 3-1.8 6-1.8 9-.5v13c-3-1.3-6-1.3-9 .5-3-1.8-6-1.8-9-.5z"/><path d="M12 6.5v13"/></svg>Läs</button>
+</nav>
+</div>
+<div class="side">
+<h2 id="apph">Prova appen</h2>
+<p>Allt här fungerar på riktigt. Klicka runt, fyll i och ändra. Inget du skriver sparas.</p>
+<p class="st" id="sidet"></p>
+<p id="sidep"></p>
+<p class="tip">Tryck på <b>Orksnålt läge</b>. Då visar appen en sak i taget, med större knappar, kortare texter och uppläsning.</p>
+<p class="fine" style="margin-top:14px">Diagram och planering visar exempeldata.</p>
+</div>
+</div>
+</section>
+
+<style>
+.plan{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.it{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:4px 10px;padding:12px 12px 12px 14px;border-radius:18px;border:1.5px solid var(--line);background:var(--card)}
+.it .time{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:1px}
+.it b{font-weight:500;display:block}
+.tag{display:inline-block;margin-top:4px;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--cloud)}
+.t-fysisk{background:color-mix(in srgb,var(--sky) 40%,var(--card))}.t-social{background:var(--suns)}.t-vila{background:transparent;box-shadow:inset 0 0 0 1.5px var(--sky)}
+.itb{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mini{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.mini svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.it.klar{background:var(--cloud);border-color:transparent}
+.it.struken b{text-decoration:line-through;color:var(--soft)}.it.struken{border-style:dashed}
+.state{font-size:14px;color:var(--soft);margin-top:4px}
+.add{margin-top:22px;padding:16px;border-radius:20px;background:var(--cloud);display:grid;gap:10px}
+.add label{font-size:14px;color:var(--soft);display:block;margin-bottom:4px}
+.add input,.add select{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.add .g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,6.5em);gap:8px}
+.add .g2{display:flex;gap:8px;flex-wrap:wrap}.add .g2 .btn{flex:1;min-height:46px;padding:0 16px}
+.next{padding:22px;border-radius:24px;background:var(--cloud);margin-top:18px}
+.next .time{font-size:15px;color:var(--soft)}.next b{display:block;font-size:24px;font-weight:500;margin-top:4px;line-height:1.2}
+@media(max-width:420px){.add .g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add .g3>div:last-child{grid-column:1/-1}}
+.sheet{margin-top:18px;padding:24px 22px;border-radius:6px 6px 22px 22px;background:#FFFDF8;color:#283C56;border:1px solid #E7E0D0;box-shadow:0 18px 40px -26px rgb(40 60 86/.5)}
+.sheet .sh{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:2px solid #9BBBE0}
+.sheet .sh svg{width:46px;height:46px;flex:none}
+.sheet .to{font-size:14px;color:#566A84}.sheet h3{font-size:22px}
+.sheet h4{font-size:16px;margin:18px 0 6px}
+.sheet p{margin-top:12px}.sheet ul{margin:0;padding-left:1.2em}.sheet li{margin-top:4px}
+.sheet .know{margin-top:16px;padding:12px 14px;border-radius:12px;background:#F7EBCF}
+.sheet .foot{font-size:13px;color:#566A84;margin-top:16px}
+.fmf label{display:block;font-weight:500;margin:18px 0 6px}
+.fmf textarea,.fmf input{width:100%;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:12px;font-size:16px}
+.fmf textarea{min-height:120px;resize:vertical}
+.tos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.to-b{min-height:92px;padding:14px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;text-align:left}
+.to-b b{display:block;font-weight:500;font-size:17px}.to-b span{font-size:14px;color:var(--soft)}
+.to-b[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#1E3048}.to-b[aria-pressed=true] span{color:#2F4865}
+.modes{margin-top:16px}
+.art p{margin-top:14px}.art h4{margin-top:22px;font-size:18px}
+.src{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.src a{display:block;margin-top:4px;overflow-wrap:anywhere}
+#copybox{width:100%;min-height:160px;margin-top:12px;border-radius:14px;border:1.5px solid var(--line);padding:12px;font-size:15px;background:var(--card)}
+</style>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px) clamp(20px,3vw,40px);margin-top:44px}
+.tool{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start}
+.ic{width:56px;height:56px;border-radius:18px;background:var(--cloud);display:grid;place-items:center}
+.ic svg{width:30px;height:30px;stroke:var(--skyd);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tool h3{font-size:20px}.tool p{margin-top:6px;color:var(--soft)}
+.tool .go{margin-top:10px;padding:0;border:0;background:none;cursor:pointer;font-weight:500;text-decoration:underline;text-underline-offset:4px;min-height:36px}
+.soon{font-size:14px;color:var(--soft);margin-top:8px}
+.h2{font-size:clamp(32px,3.6vw,46px);max-width:20ch}
+.intro{margin-top:14px;max-width:40rem;font-size:18px}
+@media(max-width:899px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tools{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="verktyg" aria-labelledby="vh">
+<div class="wrap">
+<h2 class="h2" id="vh">Sex verktyg som tar hänsyn till din ork</h2>
+<p class="intro">Varje del är byggd för att kräva så lite energi som möjligt. Börja var du vill och lämna det som inte passar.</p>
+<div class="tools">
+<div class="tool"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="4.5"/><path d="M12 4v2M4.5 13h-2M21.5 13h-2M6.6 7.6 5.2 6.2M17.4 7.6l1.4-1.4M3 20h18"/></svg></div><div><h3>Min ork</h3><p>Ett check-in på under en minut. Över tid ser du dina egna mönster, även när försämringen kommer dagar senare.</p><button class="go" data-act="go" data-v="idag">Prova Min ork</button></div></div>
+<div class="tool"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></div><div><h3>Min vardag</h3><p>Planera dagen med vila inlagd. Att stryka en aktivitet är lika naturligt som att bli klar med den.</p><button class="go" data-act="go" data-v="vardag">Prova Min vardag</button></div></div>
+<div class="tool"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.7-1.7 1.8-2.5 3.2-2.5s2.5.8 3.2 2.5M14.5 10h3.5M14.5 13.5h3.5"/></svg></div><div><h3>Förstå mig</h3><p>Gör ett tydligt informationsblad till arbetsgivaren, familjen, vänner eller skolan. Du väljer, appen formulerar.</p><button class="go" data-act="go" data-v="mig">Prova Förstå mig</button></div></div>
+<div class="tool"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 6c3-1.3 6-1.3 9 .5 3-1.8 6-1.8 9-.5v13c-3-1.3-6-1.3-9 .5-3-1.8-6-1.8-9-.5z"/><path d="M12 6.5v13"/></svg></div><div><h3>Förstå postcovid</h3><p>Kunskap i tre längder: 20 sekunder, 2 minuter och fördjupning. Med källor och uppläsning.</p><button class="go" data-act="go" data-v="las">Läs en exempeltext</button></div></div>
+<div class="tool"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M8.5 10h7M8.5 14h7M8.5 18h4"/></svg></div><div><h3>Mitt vårdbesök</h3><p>Samla frågor, egna observationer och förändringar i ett dokument att ta med till vården.</p><p class="soon">Kommer i nästa version</p></div></div>
+<div class="tool"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h7A2.5 2.5 0 0 1 16 6.5v4a2.5 2.5 0 0 1-2.5 2.5H9l-3.5 3v-3A2.5 2.5 0 0 1 4 10.5z"/><path d="M18 9h.5A2.5 2.5 0 0 1 21 11.5v4a2.5 2.5 0 0 1-2.5 2.5V21L15 18h-3.5"/></svg></div><div><h3>Stöd och gemenskap</h3><p>En enkel väg till stödorganisationer, webbinarier, samtalsgrupper och kunskap du kan lita på.</p><p class="soon">Kommer i nästa version</p></div></div>
+</div>
+</div>
+</section>
+
+<style>
+.lowband{background:var(--suns)}
+.lowgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.lowgrid ul{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.lowgrid li{padding-left:26px;position:relative}
+.lowgrid li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:50%;background:var(--sky)}
+.lowgrid .btn{margin-top:28px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.ph{background:var(--card);border-radius:26px;padding:18px 14px;border:1px solid var(--line);min-height:300px;display:flex;flex-direction:column;gap:9px}
+.ph i{display:block;height:9px;border-radius:9px;background:var(--line)}
+.ph .pc{display:flex;gap:5px;flex-wrap:wrap}.ph .pc i{width:30%;height:18px}
+.ph .pb{height:30px;border-radius:12px;background:var(--sky)}
+.ph.lo{justify-content:center;gap:14px}.ph.lo i{height:14px}
+.ph.lo .pb{height:56px;border-radius:16px}
+.cap{text-align:center;margin-top:10px;font-size:15px}
+@media(max-width:899px){.lowgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.lowgrid ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band lowband" id="orksnalt" aria-labelledby="oh">
+<div class="wrap lowgrid">
+<div>
+<h2 class="h2" id="oh">Orksnålt läge</h2>
+<p class="intro">En knapp som alltid finns uppe i hörnet. Ett tryck, och hela appen anpassar sig efter dig, inte tvärtom.</p>
+<ul><li>Färre val på skärmen</li><li>Kortare texter</li><li>Större knappar</li><li>En uppgift i taget</li><li>Uppläsning</li><li>Färre visuella intryck</li></ul>
+<button class="btn" data-act="lowgo">Prova orksnålt läge</button>
+</div>
+<div>
+<div class="duo" aria-hidden="true">
+<div><div class="ph"><i style="width:60%;height:14px"></i><i></i><i style="width:85%"></i><div class="pc"><i></i><i></i><i></i><i></i><i></i></div><i style="width:70%"></i><i></i><i style="width:50%"></i><div class="pc"><i></i><i></i><i></i></div><div class="pb" style="margin-top:auto"></div></div><p class="cap">Vanligt läge</p></div>
+<div><div class="ph lo"><i style="width:75%;height:18px"></i><i style="width:50%"></i><div class="pb"></div><div class="pb" style="background:var(--cloud)"></div></div><p class="cap">Orksnålt läge</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.prin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;margin-top:40px}
+.prin h3{font-size:18px}.prin p{margin-top:6px;color:var(--soft);font-size:15px}
+.prin div{padding-top:16px;border-top:2px solid var(--sky)}
+@media(max-width:899px){.prin{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.prin{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="principer" aria-labelledby="ph">
+<div class="wrap">
+<h2 class="h2" id="ph">Det här lovar vi att aldrig göra</h2>
+<div class="prin">
+<div><h3>Inga prestationskrav</h3><p>Inga mål om att göra mer, inga streaks och inga poäng.</p></div>
+<div><h3>Ingen skuld</h3><p>Det finns inga missade dagar. Det du hinner är nog.</p></div>
+<div><h3>Inga löften</h3><p>Vi lovar inte tillfrisknande. Vi vill göra vardagen lite lättare.</p></div>
+<div><h3>Ingen diagnos</h3><p>Ingen medicinsk AI-rådgivning. Diagnos och behandling hör hemma i vården.</p></div>
+<div><h3>Tillgänglig</h3><p>Byggd med WCAG 2.2 AA som mål, för mobilen först.</p></div>
+<div><h3>Inget konto</h3><p>Du kan prova allt utan att registrera dig.</p></div>
+<div><h3>Integritet först</h3><p>Demoversionen sparar ingenting. Hälsodata hanteras först när säkerhet och GDPR är på plats.</p></div>
+<div><h3>Källor syns</h3><p>All kunskap har källor och granskas av sakkunniga före publicering.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.end{background:var(--cloud);text-align:left}
+.endg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.endg svg{width:clamp(110px,14vw,170px);height:clamp(110px,14vw,170px)}
+.end .btn{margin-top:24px}
+footer{padding:28px max(5vw,16px) 40px;font-size:14px;color:var(--soft)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+footer p+p{margin-top:8px}
+@media(max-width:700px){.endg,footer .wrap{grid-template-columns:minmax(0,1fr)}.endg svg{order:-1}}
+</style>
+<section class="band end" aria-labelledby="eh">
+<div class="wrap endg">
+<div><h2 class="h2" id="eh">Börja där du är. I din takt.</h2><p class="intro">Ett check-in, en plan för idag eller ett blad till någon som behöver förstå. Ta det du orkar.</p><a class="btn" href="#appen">Börja i din takt</a></div>
+<svg aria-hidden="true"><use href="#milo"/></svg>
+</div>
+</section>
+<footer>
+<div class="wrap">
+<div><p>I din takt är ett självständigt initiativ och en demoversion. Inga uppgifter sparas. Innehållet ersätter inte vård eller medicinsk rådgivning.</p><p>Vid akuta besvär, ring 112. För sjukvårdsrådgivning, ring 1177.</p></div>
+<div><p>Ett projekt av Danne</p><p><a href="https://dannenagy.com">dannenagy.com</a></p></div>
+</div>
+</footer>
+
+<style>
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:15px;z-index:50;transition:transform .25s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ENERGY=['Mycket låg','Låg','Okej','Ganska bra','Bra'];
+const SYM=['Trötthet','Hjärntrötthet','Huvudvärk','Andfåddhet','Hjärtklappning','Yrsel','Värk','Ljudkänslig','Ljuskänslig','Sömnbesvär'];
+const LV=['Låg','Medel','Hög'];
+const TYPES={fysisk:'Fysisk',mental:'Mental',social:'Social',vila:'Vila'};
+const EFF=['','låg','medel','hög'];
+const TO={
+arbete:{label:'Arbetsgivare',d:'Chef eller kollegor',title:'Till min arbetsgivare',intro:'Jag lever med postcovid. Det påverkar hur mycket jag orkar och hur jag behöver lägga upp arbetet. Här beskriver jag hur det märks och vad som hjälper mig att göra ett bra jobb.'},
+familj:{label:'Familj',d:'De du bor med',title:'Till min familj',intro:'Jag lever med postcovid. Min ork räcker inte alltid till det jag vill, och det syns inte alltid utanpå. Här är några saker som gör vardagen lättare för oss.'},
+vanner:{label:'Vänner',d:'De du vill träffa',title:'Till mina vänner',intro:'Jag lever med postcovid. Jag vill gärna ses, men på ett sätt som min ork klarar. Här är vad som hjälper.'},
+skola:{label:'Skola',d:'Lärare eller mentor',title:'Till skolan',intro:'Jag lever med postcovid. Det påverkar min ork, min koncentration och min närvaro. Här är vad som är svårt och vad som hjälper mig att lära mig.'}};
+const HARD=[
+{k:'trott',s:'Blir trött snabbt',t:'Jag blir trött mycket snabbare än förut, och vila hjälper inte alltid direkt.'},
+{k:'hjarna',s:'Hjärntrötthet',t:'Det är svårt att koncentrera mig länge eller hålla många saker i huvudet samtidigt.'},
+{k:'efter',s:'Sämre dagen efter',t:'Ansträngning kan göra mig sämre, ibland först dagen efter eller ännu senare.'},
+{k:'varierar',s:'Orken varierar',t:'Min ork varierar mycket från dag till dag.'},
+{k:'intryck',s:'Ljud och ljus',t:'Ljud, ljus och många intryck tröttar ut mig.'},
+{k:'minne',s:'Minne och planering',t:'Det är svårare att minnas, planera och bli klar med uppgifter än förut.'},
+{k:'andning',s:'Andning och puls',t:'Jag kan bli andfådd eller få hjärtklappning när jag anstränger mig.'},
+{k:'somn',s:'Sömnen',t:'Jag sover dåligt eller vaknar utan att känna mig utvilad.'}];
+const COMMON=[
+{k:'paus',s:'Pauser',t:'Korta pauser under dagen, även när det ser ut som att jag orkar.'},
+{k:'skrift',s:'Skriftlig information',t:'Viktig information skriftligt, så att jag kan läsa den i min takt.'},
+{k:'andra',s:'Planer får ändras',t:'Att planer kan ändras med kort varsel utan att det blir en stor sak.'},
+{k:'lugn',s:'Lugn miljö',t:'En lugn miljö med lite ljud och få intryck.'},
+{k:'fraga',s:'Fråga hur det är idag',t:'Att ni frågar hur jag mår just idag, i stället för att utgå från förra gången.'}];
+const SPEC={
+arbete:[{k:'a1',s:'Flexibla tider',t:'Flexibla arbetstider och möjlighet att arbeta hemifrån.'},{k:'a2',s:'Korta möten',t:'Korta möten med tydlig agenda.'},{k:'a3',s:'En sak i taget',t:'En uppgift i taget, med tydliga prioriteringar.'},{k:'a4',s:'Lugn upptrappning',t:'Att arbetstiden kan trappas upp i lugn takt.'}],
+familj:[{k:'f1',s:'Hjälp hemma',t:'Hjälp med praktiska saker, som handling och tvätt.'},{k:'f2',s:'Vila utan förklaring',t:'Att jag kan gå och vila utan att behöva förklara mig.'},{k:'f3',s:'Korta besök',t:'Korta besök hellre än långa.'}],
+vanner:[{k:'v1',s:'Kort och lugnt',t:'Att ses kort, gärna hemma eller på en lugn plats.'},{k:'v2',s:'Okej att ställa in',t:'Att det är okej att jag ställer in, och att ni frågar igen nästa gång.'},{k:'v3',s:'Ett meddelande',t:'Ett meddelande betyder mycket, även om jag inte svarar direkt.'}],
+skola:[{k:'s1',s:'Vila i skolan',t:'Möjlighet att vila under skoldagen.'},{k:'s2',s:'Mer tid',t:'Anpassade uppgifter och mer tid på prov.'},{k:'s3',s:'Material i efterhand',t:'Inspelade genomgångar eller material att läsa i efterhand.'},{k:'s4',s:'En kontaktperson',t:'En kontaktperson som håller ihop mina anpassningar.'}]};
+const ART={
+title:'Aktivitetsdosering: att hushålla med orken',
+kort:['Aktivitetsdosering betyder att du fördelar aktiviteter och vila utifrån din ork. Målet är inte att göra mer, utan att dagarna ska hålla.'],
+mellan:['Med postcovid kan orken variera mycket från dag till dag. En del märker att en ansträngning ger en försämring som kommer först efter några timmar eller dagar. Därför kan det vara svårt att veta i stunden vad som blev för mycket.','Aktivitetsdosering, ibland kallat pacing, går ut på att planera så att belastningen blir jämnare. Du delar upp uppgifter, lägger in vila innan du blir helt slut och prioriterar det som är viktigast för dig.','Vad som fungerar skiljer sig mellan personer och kan ändras över tid. Känn dig fram, och ta hjälp av vården om du behöver.'],
+djup:[['Allt som kräver energi räknas','En promenad, ett telefonsamtal, att läsa ett mejl eller att sitta i ett rum med mycket ljud. Många upptäcker att mental och social belastning tar lika mycket som fysisk.'],['Att hitta sin nivå','Ett sätt är att under en period notera ork, aktiviteter och symtom, och se om något mönster växer fram. Det är dina egna observationer, inte en diagnos.'],['När du ska kontakta vården','Kontakta vården om du blir sämre eller är orolig. Det är en läkare som kan ställa diagnosen postcovid.']]};
+const SIDE={
+idag:['Min ork','Ett check-in som tar under en minut. Tryck på en dag i diagrammet så markeras dagarna efter, så att du själv kan se om orken ändrades med fördröjning. Appen drar inga slutsatser åt dig.'],
+vardag:['Min vardag','Planera dagen med vila inlagd. Klar och Stryk är lika stora knappar, för att stryka något är ett lika bra val. I orksnålt läge visas bara nästa sak.'],
+mig:['Förstå mig','Välj vem bladet är till, vad som är svårt och vad som hjälper. Appen formulerar ett tydligt blad som du kan kopiera och skicka. Det är ett kommunikationsverktyg, inte ett intyg.'],
+las:['Förstå postcovid','Samma text i tre längder, med källor och uppläsning. Exempeltexten ska sakkunniggranskas före publicering.']};
+
+const today=new Date();
+const day=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return d};
+const EN=[3,4,3,4,2,2,3,3,4,3,1,2,3,null];
+const LD=[4,4,5,8,3,3,4,5,5,8,3,3,4,null];
+const pad=n=>String(n).padStart(2,'0');
+const nextHour=()=>pad(Math.min(23,today.getHours()+1))+':00';
+
+let S={tab:'idag',low:false,ci:{energy:null,sym:['Hjärntrötthet'],sleep:'Okej',rest:1,load:{f:0,m:1,s:0}},ciStep:0,saved:false,
+days:EN.map((e,i)=>({e,l:LD[i]})),sel:9,
+plan:[{t:'08:30',n:'Frukost i lugn takt',y:'fysisk',e:1,st:'klar'},{t:'09:15',n:'Vila 20 minuter',y:'vila',e:0,st:'klar'},{t:'10:00',n:'Kort promenad runt kvarteret',y:'fysisk',e:2,st:'plan'},{t:'11:00',n:'Svara på ett viktigt mejl',y:'mental',e:2,st:'plan'},{t:'12:00',n:'Lunch',y:'fysisk',e:1,st:'plan'},{t:'13:00',n:'Vila 30 minuter',y:'vila',e:0,st:'plan'},{t:'15:00',n:'Fika med Sara',y:'social',e:2,st:'plan'},{t:'18:00',n:'Middag',y:'fysisk',e:1,st:'plan'}],
+showAll:false,
+fm:{step:0,to:'arbete',hard:['trott','hjarna','efter'],help:['a1','a2','paus'],own:'',name:'',more:false,copy:false},
+mode:'mellan'};
+
+const icon={up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
+const pr=v=>v?'true':'false';
+const loadOf=l=>l==null?'':l>=7?'hög':l>=5?'medel':'låg';
+const wd=d=>d.toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'});
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+let tt;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+
+function vIdag(){
+const c=S.ci;
+const qE=`<div class="q"><h3>Hur är din ork just nu?</h3><div class="scale">${ENERGY.map((l,i)=>`<button class="opt" data-act="energy" data-v="${i+1}" aria-pressed="${pr(c.energy===i+1)}">${l}</button>`).join('')}</div></div>`;
+const syms=S.low?SYM.slice(0,5):SYM;
+const qS=`<div class="q"><h3>Märks något särskilt idag?</h3><div class="chips">${syms.map(s=>`<button class="chip" data-act="sym" data-v="${s}" aria-pressed="${pr(c.sym.includes(s))}">${s}</button>`).join('')}</div></div>`;
+const qSl=`<div class="q"><h3>Sömn i natt</h3><div class="seg">${['Dålig','Okej','Bra'].map(v=>`<button data-act="sleep" data-v="${v}" aria-pressed="${pr(c.sleep===v)}">${v}</button>`).join('')}</div></div>`;
+const qR=`<div class="q"><h3>Vilopauser hittills idag</h3><div class="step"><button data-act="rest" data-v="-1" aria-label="En paus färre">−</button><b>${c.rest}</b><button data-act="rest" data-v="1" aria-label="En paus till">+</button></div></div>`;
+const qL=`<div class="q"><h3>Belastning idag</h3>${[['f','Fysisk'],['m','Mental'],['s','Social']].map(([k,n])=>`<div class="lrow"><span>${n}</span><div class="seg">${LV.map((l,i)=>`<button data-act="load" data-k="${k}" data-v="${i}" aria-pressed="${pr(c.load[k]===i)}">${l}</button>`).join('')}</div></div>`).join('')}</div>`;
+if(S.saved&&S.low)return `<div class="done"><svg aria-hidden="true"><use href="#milo"/></svg><h3>Klart för idag.</h3><p class="vsub">Vila gärna en stund nu.</p><button class="btn ghost primary" data-act="newci">Gör ett nytt check-in</button></div>`;
+if(S.low){
+const qs=[qE,qS,qSl,qL];const i=S.ciStep;
+return `<h2 class="vt">Min ork</h2><p class="vsub">Fråga ${i+1} av ${qs.length}</p><div class="prog"><i style="width:${(i+1)/qs.length*100}%"></i></div><div class="big">${qs[i]}</div><div class="row2">${i>0?'<button class="btn ghost" data-act="cib">Tillbaka</button>':'<button class="btn ghost" data-act="cis">Hoppa över</button>'}${i<qs.length-1?'<button class="btn" data-act="cin">Nästa</button>':'<button class="btn" data-act="saveci">Spara</button>'}</div>`}
+return `<h2 class="vt">Min ork</h2><p class="vsub">Välj det som stämmer och hoppa över resten.</p>${qE}${qS}${qSl}${qR}${qL}<button class="btn primary" data-act="saveci">${S.saved?'Uppdatera dagens check-in':'Spara dagens check-in'}</button>
+<div class="q"><h3>Dina senaste två veckor</h3><div class="fig" id="chart"></div><p class="note" id="note"></p><p class="fine">Linjen är din ork, staplarna hur mycket du gjorde. Tryck på en dag.</p></div>`}
+
+function vVardag(){
+const dt=cap(today.toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long'}));
+const items=S.plan.map((p,i)=>`<li class="it ${p.st}"><span class="time">${esc(p.t)}</span><div><b>${esc(p.n)}</b><span class="tag t-${p.y}">${TYPES[p.y]}${p.e?', '+EFF[p.e]+' ansträngning':''}</span>${p.st==='klar'?'<p class="state">Klar</p>':p.st==='struken'?'<p class="state">Struken. Helt okej.</p>':''}</div><div class="itb">${p.st==='plan'?`<button class="mini" data-act="done" data-i="${i}">${icon.ok}Klar</button><button class="mini" data-act="strike" data-i="${i}">Stryk</button>`:`<button class="mini" data-act="undo" data-i="${i}">Ångra</button>`}<button class="mini" data-act="up" data-i="${i}" aria-label="Flytta ${esc(p.n)} tidigare" ${i===0?'disabled':''}>${icon.up}</button><button class="mini" data-act="down" data-i="${i}" aria-label="Flytta ${esc(p.n)} senare" ${i===S.plan.length-1?'disabled':''}>${icon.down}</button></div></li>`).join('');
+const nx=S.plan.findIndex(p=>p.st==='plan');
+const rest=S.plan.filter(p=>p.y==='vila').length,left=S.plan.filter(p=>p.st==='plan'&&p.y!=='vila').length;
+if(S.low&&!S.showAll){
+if(nx<0)return `<div class="done"><svg aria-hidden="true"><use href="#milo"/></svg><h3>Inget mer planerat idag.</h3><p class="vsub">Resten av dagen är din.</p><button class="btn ghost primary" data-act="showall">Visa hela dagen</button></div>`;
+const p=S.plan[nx];
+return `<h2 class="vt">Nästa sak</h2><div class="next"><span class="time">${esc(p.t)}</span><b>${esc(p.n)}</b><span class="tag t-${p.y}">${TYPES[p.y]}</span></div><div class="row2"><button class="btn" data-act="done" data-i="${nx}">Klar</button><button class="btn ghost" data-act="strike" data-i="${nx}">Stryk</button></div><button class="btn ghost primary" data-act="restfirst" data-i="${nx}">Vila först</button><button class="btn ghost primary" style="margin-top:10px" data-act="showall">Visa hela dagen</button>`}
+return `<h2 class="vt">Min vardag</h2><p class="vsub">${dt}. ${left} aktiviteter kvar och ${rest} vilopauser inlagda.</p>${S.low?'<button class="chip" style="margin-top:12px" data-act="showall">Visa bara nästa sak</button>':''}<ol class="plan">${items}</ol>
+<form class="add" id="addf"><div><label for="addname">Lägg till i dagen</label><input id="addname" placeholder="Till exempel ringa mamma" autocomplete="off"></div><div class="g3"><div><label for="addtype">Typ</label><select id="addtype"><option value="fysisk">Fysisk</option><option value="mental">Mental</option><option value="social">Social</option></select></div><div><label for="addeff">Ansträngning</label><select id="addeff"><option value="1">Låg</option><option value="2">Medel</option><option value="3">Hög</option></select></div><div><label for="addtime">Tid</label><input id="addtime" type="time" value="${nextHour()}"></div></div><div class="g2"><button class="btn" type="submit">Lägg till</button><button class="btn ghost" type="button" data-act="addrest">Lägg in vila</button></div></form>`}
+
+function hl(){return [...SPEC[S.fm.to],...COMMON]}
+function vMig(){
+const f=S.fm,steps=4;
+const head=t=>`<h2 class="vt">Förstå mig</h2><p class="vsub">${f.step<steps?`Steg ${f.step+1} av ${steps}. ${t}`:t}</p>${f.step<steps?`<div class="prog"><i style="width:${(f.step+1)/steps*100}%"></i></div>`:''}`;
+const nav=(ok=true)=>`<div class="row2">${f.step>0?'<button class="btn ghost" data-act="fmb">Tillbaka</button>':''}<button class="btn" data-act="fmn" ${ok?'':'disabled'}>${f.step===steps-1?'Skapa bladet':'Nästa'}</button></div>`;
+const lim=a=>S.low&&!f.more?a.slice(0,4):a;
+const moreB=a=>S.low&&a.length>4?`<button class="chip" style="margin-top:12px" data-act="fmmore">${f.more?'Färre val':'Fler val'}</button>`:'';
+if(f.step===0)return head('Vem vill du ska förstå?')+`<div class="tos">${Object.entries(TO).map(([k,o])=>`<button class="to-b" data-act="fmto" data-v="${k}" aria-pressed="${pr(f.to===k)}"><b>${o.label}</b><span>${o.d}</span></button>`).join('')}</div>`+nav();
+if(f.step===1)return head('Vad är svårt för dig just nu?')+`<div class="chips${S.low?' big':''}" style="margin-top:6px">${lim(HARD).map(h=>`<button class="chip" data-act="fmh" data-v="${h.k}" aria-pressed="${pr(f.hard.includes(h.k))}">${h.s}</button>`).join('')}</div>${moreB(HARD)}`+nav(f.hard.length>0);
+if(f.step===2){const L=hl();return head('Vad hjälper dig?')+`<div class="chips${S.low?' big':''}" style="margin-top:6px">${lim(L).map(h=>`<button class="chip" data-act="fmp" data-v="${h.k}" aria-pressed="${pr(f.help.includes(h.k))}">${h.s}</button>`).join('')}</div>${moreB(L)}`+nav(f.help.length>0)}
+if(f.step===3)return head('Vill du lägga till något?')+`<div class="fmf"><label for="fmown">Med egna ord (valfritt)</label><textarea id="fmown" placeholder="Till exempel: förmiddagar är mina bästa timmar.">${esc(f.own)}</textarea><label for="fmname">Ditt namn (valfritt)</label><input id="fmname" value="${esc(f.name)}" autocomplete="off"></div>`+nav();
+const o=TO[f.to],H=HARD.filter(h=>f.hard.includes(h.k)),P=hl().filter(h=>f.help.includes(h.k));
+return head('Ditt blad är klart. Läs igenom och ändra om något inte stämmer.')+`<article class="sheet" aria-label="Informationsblad"><div class="sh"><svg aria-hidden="true"><use href="#milo"/></svg><div><p class="to">${o.title}</p><h3>Så kan du förstå min vardag</h3></div></div><p>${o.intro}</p><h4>Det här är svårt för mig</h4><ul>${H.map(h=>`<li>${h.t}</li>`).join('')}</ul><h4>Det här hjälper mig</h4><ul>${P.map(h=>`<li>${h.t}</li>`).join('')}</ul>${f.own.trim()?`<h4>Med mina egna ord</h4><p>${esc(f.own.trim())}</p>`:''}<p class="know">Att jag orkade något en dag betyder inte att jag orkar det varje dag.</p><p class="foot">${f.name.trim()?esc(f.name.trim())+'. ':''}Ett informationsblad som jag har gjort själv, inte ett medicinskt intyg.</p></article>
+<div class="row2"><button class="btn" data-act="fmcopy">Kopiera texten</button><button class="btn ghost" data-act="fmb">Ändra</button></div>${f.copy?`<textarea id="copybox" readonly aria-label="Bladets text">${esc(sheetText())}</textarea>`:''}<button class="btn ghost primary" data-act="fmreset">Gör ett nytt blad</button>`}
+function sheetText(){const f=S.fm,o=TO[f.to];return [o.title,'Så kan du förstå min vardag','',o.intro,'','Det här är svårt för mig:',...HARD.filter(h=>f.hard.includes(h.k)).map(h=>'- '+h.t),'','Det här hjälper mig:',...hl().filter(h=>f.help.includes(h.k)).map(h=>'- '+h.t),...(f.own.trim()?['','Med mina egna ord:',f.own.trim()]:[]),'','Att jag orkade något en dag betyder inte att jag orkar det varje dag.','',(f.name.trim()?f.name.trim()+'. ':'')+'Ett informationsblad som jag har gjort själv, inte ett medicinskt intyg.'].join('\n')}
+
+function artText(){return S.mode==='kort'?ART.kort.join(' '):S.mode==='mellan'?ART.mellan.join(' '):ART.mellan.join(' ')+' '+ART.djup.map(([h,t])=>h+'. '+t).join(' ')}
+function vLas(){
+const m=S.low&&S.mode==='djup'?'mellan':S.mode;
+const body=m==='kort'?`<p>${ART.kort[0]}</p>`:ART.mellan.map(p=>`<p>${p}</p>`).join('')+(m==='djup'?ART.djup.map(([h,t])=>`<h4>${h}</h4><p>${t}</p>`).join(''):'');
+const ms=S.low?[['kort','20 sekunder'],['mellan','2 minuter']]:[['kort','20 sekunder'],['mellan','2 minuter'],['djup','Fördjupning']];
+return `<h2 class="vt">${ART.title}</h2><div class="seg modes" role="group" aria-label="Läsläge">${ms.map(([k,l])=>`<button data-act="mode" data-v="${k}" aria-pressed="${pr(m===k)}">${l}</button>`).join('')}</div><button class="chip" style="margin-top:12px" data-act="say">Läs upp texten</button><div class="art">${body}</div><div class="src"><span>Exempeltext i demon. Ska sakkunniggranskas före publicering. Källor:</span><a href="https://www.1177.se/sjukdomar--besvar/lungor-och-luftvagar/inflammation-och-infektion-ilungor-och-luftror/om-covid-19--coronavirus/besvar-efter-covid-19/">1177: Så kan du må bättre efter covid-19</a><a href="https://www.socialstyrelsen.se/contentassets/3eaf9fbc6c934e4290a84fb6c08ee8a3/2026-11-10549.pdf">Socialstyrelsen: Vård och stöd vid postcovid</a></div>`}
+
+const VIEWS={idag:vIdag,vardag:vVardag,mig:vMig,las:vLas};
+const ro=new ResizeObserver(()=>drawChart());
+function render(){
+$('#abody').innerHTML=VIEWS[S.tab]();
+document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',pr(b.dataset.v===S.tab)));
+const [t,p]=SIDE[S.tab];$('#sidet').textContent=t;$('#sidep').textContent=p;
+ro.disconnect();const c=$('#chart');if(c){ro.observe(c);drawChart()}
+}
+function drawChart(){
+const s=$('#chart');if(!s)return;
+const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+const n=S.days.length,l=40,r=6,t=10,b=26,pw=W-l-r,ph=H-t-b,cw=pw/n;
+const x=i=>l+cw*i+cw/2,y=e=>t+(5-e)/4*ph;
+let g='';
+if(S.days[S.sel]&&S.days[S.sel].l>=7)for(let i=S.sel+1;i<=Math.min(n-1,S.sel+3);i++)g+=`<rect x="${l+cw*i}" y="${t}" width="${cw}" height="${ph}" fill="var(--sun)" opacity=".38"/>`;
+g+=`<line x1="${l}" x2="${W-r}" y1="${t+ph}" y2="${t+ph}" stroke="var(--line)"/><text x="${l-8}" y="${t+10}" text-anchor="end" font-size="13" fill="var(--soft)">Hög</text><text x="${l-8}" y="${t+ph}" text-anchor="end" font-size="13" fill="var(--soft)">Låg</text>`;
+S.days.forEach((d,i)=>{if(d.l!=null){const bh=d.l/9*ph*.62;g+=`<rect x="${x(i)-cw*.28}" y="${t+ph-bh}" width="${cw*.56}" height="${bh}" rx="4" fill="var(--sky)" opacity="${i===S.sel?.9:.45}"/>`}});
+const pts=S.days.map((d,i)=>d.e!=null?[x(i),y(d.e)]:null).filter(Boolean);
+g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+S.days.forEach((d,i)=>{if(d.e!=null)g+=`<circle cx="${x(i)}" cy="${y(d.e)}" r="${i===S.sel?7:4.5}" fill="${i===S.sel?'var(--sun)':'var(--ink)'}" stroke="var(--ink)" stroke-width="2"/>`;
+const lab=W<520?(i%2===(n-1)%2?String(day(n-1-i).getDate()):''):day(n-1-i).toLocaleDateString('sv-SE',{weekday:'narrow'});
+if(lab)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="13" fill="${i===n-1?'var(--ink)':'var(--soft)'}">${lab}</text>`;
+g+=`<rect x="${l+cw*i}" y="0" width="${cw}" height="${H}" fill="transparent" data-act="day" data-v="${i}" style="cursor:pointer"><title>${wd(day(n-1-i))}</title></rect>`});
+s.innerHTML=`<svg role="img" aria-label="Ork och belastning de senaste 14 dagarna">${g}</svg>`;
+const d=S.days[S.sel],dd=cap(wd(day(n-1-S.sel)));
+$('#note').textContent=d.e==null?`${dd}: inget registrerat än.`:`${dd}: ork ${d.e} av 5, ${loadOf(d.l)} belastning.`+(d.l>=7&&S.sel<n-1?' De tre dagarna efter är markerade.':'');
+}
+
+let speaking=false;
+function speak(t){try{const ss=window.speechSynthesis;if(!ss)throw 0;if(speaking){ss.cancel();speaking=false;toast('Uppläsningen är stoppad.');return}const u=new SpeechSynthesisUtterance(t);u.lang='sv-SE';u.rate=.92;u.onend=()=>{speaking=false};ss.cancel();ss.speak(u);speaking=true;toast('Läser upp. Tryck igen för att stoppa.')}catch(e){toast('Uppläsning fungerar inte i den här webbläsaren.')}}
+function setLow(v){S.low=v;document.documentElement.classList.toggle('low',v);document.querySelectorAll('[data-act=low]').forEach(b=>b.setAttribute('aria-pressed',pr(v)));S.ciStep=0;S.showAll=false;render();toast(v?'Orksnålt läge är på.':'Orksnålt läge är av.')}
+
+function act(a,b){
+const v=b.dataset.v,i=+b.dataset.i,c=S.ci,f=S.fm,P=S.plan;
+switch(a){
+case 'low':setLow(!S.low);return;
+case 'lowgo':if(!S.low)setLow(true);$('#appen').scrollIntoView();return;
+case 'tab':S.tab=v;break;
+case 'go':S.tab=v;render();$('#appen').scrollIntoView();return;
+case 'energy':c.energy=+v;break;
+case 'sym':c.sym=c.sym.includes(v)?c.sym.filter(s=>s!==v):[...c.sym,v];break;
+case 'sleep':c.sleep=v;break;
+case 'rest':c.rest=Math.max(0,Math.min(12,c.rest+ +v));break;
+case 'load':c.load[b.dataset.k]=+v;break;
+case 'cin':S.ciStep++;break;
+case 'cib':S.ciStep--;break;
+case 'cis':S.ciStep++;break;
+case 'saveci':
+if(c.energy==null){toast('Välj först hur din ork är just nu.');S.ciStep=0;break}
+S.days[S.days.length-1]={e:c.energy,l:3+c.load.f+c.load.m+c.load.s};S.sel=S.days.length-1;S.saved=true;toast('Sparat i demon. Inget lämnar din enhet.');break;
+case 'newci':S.saved=false;S.ciStep=0;break;
+case 'day':S.sel=+v;drawChart();return;
+case 'done':P[i].st='klar';toast('Markerad som klar.');break;
+case 'strike':P[i].st='struken';toast('Struken. Helt okej.');break;
+case 'undo':P[i].st='plan';break;
+case 'up':if(i>0){const tm=P[i].t;P[i].t=P[i-1].t;P[i-1].t=tm;[P[i-1],P[i]]=[P[i],P[i-1]]}break;
+case 'down':if(i<P.length-1){const tm=P[i].t;P[i].t=P[i+1].t;P[i+1].t=tm;[P[i+1],P[i]]=[P[i],P[i+1]]}break;
+case 'restfirst':P.splice(i,0,{t:P[i].t,n:'Vila 20 minuter',y:'vila',e:0,st:'plan'});toast('Vila inlagd före.');break;
+case 'addrest':{const k=P.findIndex(p=>p.st==='plan');const at=k<0?P.length:k;P.splice(at,0,{t:k<0?nextHour():P[k].t,n:'Vila 20 minuter',y:'vila',e:0,st:'plan'});toast('Vila inlagd.');break}
+case 'showall':S.showAll=!S.showAll;break;
+case 'fmto':f.to=v;f.help=f.help.filter(k=>hl().some(h=>h.k===k));break;
+case 'fmh':f.hard=f.hard.includes(v)?f.hard.filter(k=>k!==v):[...f.hard,v];break;
+case 'fmp':f.help=f.help.includes(v)?f.help.filter(k=>k!==v):[...f.help,v];break;
+case 'fmmore':f.more=!f.more;break;
+case 'fmn':f.step++;f.copy=false;break;
+case 'fmb':f.step=Math.max(0,f.step-1);f.copy=false;break;
+case 'fmreset':Object.assign(f,{step:0,hard:[],help:[],own:'',name:'',copy:false});break;
+case 'fmcopy':{const txt=sheetText();const fb=()=>{f.copy=true;render();const t=$('#copybox');if(t){t.focus();t.select()}toast('Markera texten och kopiera den.')};try{navigator.clipboard.writeText(txt).then(()=>toast('Texten är kopierad.'),fb)}catch(e){fb()}return}
+case 'mode':S.mode=v;break;
+case 'say':speak(ART.title+'. '+artText());return;
+case 'sayview':{const el=$('#abody');speak(el?el.innerText.replace(/\s+/g,' ').slice(0,900):'');return}
+default:return}
+render()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;act(b.dataset.act,b)});
+document.addEventListener('input',e=>{if(e.target.id==='fmown')S.fm.own=e.target.value;if(e.target.id==='fmname')S.fm.name=e.target.value});
+document.addEventListener('submit',e=>{if(e.target.id!=='addf')return;e.preventDefault();const n=$('#addname').value.trim();if(!n){toast('Skriv vad du vill lägga till.');$('#addname').focus();return}
+const p={t:$('#addtime').value||nextHour(),n,y:$('#addtype').value,e:+$('#addeff').value,st:'plan'};S.plan.push(p);S.plan.sort((a,b)=>a.t.localeCompare(b.t));render();toast('Tillagt i dagen.')});
+
+const h=today.getHours();$('#greet').firstChild.textContent=h<10?'God morgon':h<18?'Hej':'God kväll';
+window.claude?.hot?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.tab)S=Object.assign(S,d);document.documentElement.classList.toggle('low',S.low);document.querySelectorAll('[data-act=low]').forEach(b=>b.setAttribute('aria-pressed',pr(S.low)));render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
